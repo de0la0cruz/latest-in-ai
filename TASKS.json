@@ -1,0 +1,47 @@
+{
+  "schema": "biolama.tasks/v1",
+  "app": "latest-in-ai",
+  "title": "Latest in AI",
+  "tagline": "A primary-source tracker for frontier AI labs: hunt, critique, search, ship.",
+  "ollama": "http://127.0.0.1:11434",
+  "license": "MIT",
+  "steps": [
+    {
+      "id": "step-01",
+      "title": "Morning hunt",
+      "detail": "Scan the source list for anything new since the last run."
+    },
+    {
+      "id": "step-02",
+      "title": "Primary only",
+      "detail": "Keep items with a primary source link; drop rumours and reposts."
+    },
+    {
+      "id": "step-03",
+      "title": "Critic pass",
+      "detail": "Summarise each item in two lines and rate its significance 1\u20135."
+    },
+    {
+      "id": "step-04",
+      "title": "Search",
+      "detail": "Answer follow-up questions from the collected sources only."
+    },
+    {
+      "id": "step-05",
+      "title": "Ship",
+      "detail": "Prepare the digest; publish only after the owner approves."
+    }
+  ],
+  "open_tasks": [
+    {
+      "id": "oss-01",
+      "title": "Gather first peer-review feedback via Issues",
+      "status": "open"
+    },
+    {
+      "id": "oss-02",
+      "title": "Add a runnable reference implementation",
+      "status": "open"
+    }
+  ]
+}
