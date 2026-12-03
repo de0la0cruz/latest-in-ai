@@ -19,7 +19,7 @@
     {
       "id": "step-03",
       "title": "Critic pass",
-      "detail": "Summarise each item in two lines and rate its significance 1\u20135."
+      "detail": "Summarise each item in two lines and rate its significance 1–5."
     },
     {
       "id": "step-04",
@@ -42,6 +42,11 @@
       "id": "oss-02",
       "title": "Add a runnable reference implementation",
       "status": "open"
+    },
+    {
+      "id": "rhizombics-100",
+      "title": "AntiGod NotGod Rhizombics 100-episode podcast rollout (YouTube, Spotify, Apple)",
+      "status": "in_progress"
     }
   ]
 }
