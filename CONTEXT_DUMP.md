@@ -26,9 +26,10 @@ private contacts). Times are America/Detroit (ET). Generated Thu Dec 3, 2026.
 | 2026-12-03 15:41 | Commit `50b1fc0`: `podcasts/rhizombics/` docs + `TASKS.json` (`rhizombics-100`). |
 | 2026-12-03 | Edgar (group chat): save rate-limited work for tomorrow; after the podcast, lift the social hold and post everything everywhere with a posted/not-posted list; track the new series; keep Claude omitted for now (may return as an ancillary helper); build this app with a full context dump, Modus Operandi, master task list and ledger, mirrored to Studio, box, Mini and Air and linked under GbotAR0. |
 | 2026-12-03 | This app v1.0.0: docs, `ledger/` (`latest-in-ai-ledger-1`), `app.py`, manifest; pushed and mirrored (see ledger). |
+| 2026-12-03 | **Policy change (Edgar, group chat):** Claude / Claude Code **reinstated as a minimal-use ancillary tool** — free plan, extraneous tasks only, CLI backend working with Ollama on Studio, Mini, Air and box, plus the web app on Studio. Claude/Anthropic remain omitted from frontier hunts. Audit: Claude Code present on all 4 hosts (box 2.1.270, Studio 2.1.319, Mini 2.1.331, Air 2.1.268), Ollama running on all 4; Ollama env pattern documented in `SOP.md` §E. |
 
 ## 3. Standing rules & decisions
-- Claude/Anthropic omitted from frontier hunts until Edgar says otherwise (ancillary helper later).
+- Claude/Anthropic omitted from frontier hunts until Edgar says otherwise; Claude Code is a minimal-use ancillary tool since Dec 3, 2026 (free plan, extraneous tasks, Ollama-backed CLI; `SOP.md` §E).
 - Hunt ≠ act; acts via GbotAR0 with per-host receipts; never GREEN/LIVE without measurement.
 - Zero deletions; no force-push; no visibility change; never `codex update`; never touch `AG_NG_GITHUB_TOKEN`.
 - Connector blocked → Chrome manual fallback on the box.

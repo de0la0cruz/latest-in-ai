@@ -15,7 +15,7 @@ Every real action ends with a ledger append (§D.3) and `verify` = `VALID`.
 | Morning micro-scan | parked | re-enable only if Edgar asks |
 
 **Steps**
-1. Pull every source in [`SOURCES.md`](SOURCES.md) §A–§E (OpenAI/Codex, xAI/Grok, Mistral/Vibe, Cursor; Claude omitted).
+1. Pull every source in [`SOURCES.md`](SOURCES.md) §A–§E (OpenAI/Codex, xAI/Grok, Mistral/Vibe, Cursor; Claude omitted from hunts; see §E for its ancillary-tool role).
 2. Keep only items with a first-party link; drop rumours, reposts and recaps.
 3. Critic pass: classify each item (LAB, HARNESS, SEAM, UPGRADE, HOST, SUBSTITUTE, HOLD), two-line summary, significance 1–5.
 4. Gate: hunt ≠ act; no invented GREEN/LIVE; HOLDs intact; Claude dropped.
@@ -75,3 +75,43 @@ Show: **AntiGod NotGod Rhizombics** · episodes 100 → 001 · links in `podcast
    git -C … merge --ff-only origin/main`, then `python3 ledger/chain_cli.py verify` and
    `python3 app.py check`. Report SHA, ledger height and status per host; unreachable = *pending*.
 8. Append a `mirror_sync` block describing the measured result.
+
+---
+## E. Claude / Claude Code — minimal-use ancillary tool (reinstated Dec 3, 2026)
+
+**Policy (Edgar, Dec 3, 2026):** Claude is back on as a *minimal-use ancillary tool*: free plan, extraneous tasks only
+(side jobs that don't need Grok/Codex/Cursor), CLI backend through Claude Code, working with Ollama, on Studio, Mini,
+Air and the box; the Claude web app is also present on Studio. It is **not** a hunt source (Claude/Anthropic stay
+omitted from frontier hunts) and never replaces the Ollama-default rule in `SOP-OllamaDefault.md`.
+
+**Measured install state (Dec 3, 2026, ~4:30 PM ET)** — nothing was installed or changed; all four hosts already had it:
+| Host | Claude Code CLI | Ollama | Notes |
+|---|---|---|---|
+| Box | 2.1.270 | 0.40.19 | models: `qwen2.5:0.5b`, `qwen2.5:1.5b-instruct` |
+| Mac Studio | 2.1.319 | 0.40.13 server (client 0.40.19 warning) | `Claude.app` present; many models incl. `llama3.2:3b`, `qwen3-coder:30b` |
+| Mac Mini | 2.1.331 | 0.33.0 | `Claude.app` present; `qwen2.5:7b-instruct`; keep >5 GB free (13 GB at check) |
+| MacBook Air | 2.1.268 | 0.40.19 | `Claude.app` present; `qwen2.5-coder:7b`, `gemma4:12b`, `qwen3.5:9b` |
+
+**Run Claude Code against local Ollama (no real secret is stored or needed):**
+```bash
+export ANTHROPIC_BASE_URL=http://127.0.0.1:11434   # pin 127.0.0.1, same as SOP-OllamaDefault
+export ANTHROPIC_AUTH_TOKEN=ollama                 # literal placeholder, not a credential
+export ANTHROPIC_API_KEY=""                        # keep empty so no real key is picked up
+claude --model <installed-ollama-model> -p "<task>"
+```
+- Ollama serves the Anthropic Messages API at `/v1/messages`; a one-line request answered on the box, Studio and Mini.
+  On the Air it timed out at 90 s while the host was under heavy load (load average ~45; `/api/tags` answered), so the
+  Air `/v1/messages` check is **pending a re-test**, not confirmed.
+- Claude Code sends a ~17k-token prompt: run the Ollama daemon with a context of at least 32k
+  (`OLLAMA_CONTEXT_LENGTH=32768`) or the call fails with a 400 "exceeds the available context size" (seen on the box with the 4096 default).
+- Claude Code may print `unrecognized_model` for local model names; that is a warning, set
+  `CLAUDE_CODE_MAX_CONTEXT_TOKENS` to the model's real window if needed.
+- Prefer a tool-capable local model (e.g. `qwen3-coder`, `qwen2.5-coder`) for agentic use.
+
+**Rules**
+1. Use only for extraneous tasks and keep usage minimal (free plan); Grok/Codex/Cursor remain the primary lanes.
+2. Do **not** add Claude/Anthropic sources to `SOURCES.md` §A–§E or to look cards.
+3. Never commit Anthropic keys, OAuth tokens, account emails or `~/.claude` contents; never touch `AG_NG_GITHUB_TOKEN`.
+4. Sign-in to a Claude account (free plan) is done by Edgar in his own 1:1 chat/device, never by an agent in a group room.
+5. Do not auto-update Claude Code or Ollama across hosts without a GbotAR0 apply packet and per-host receipt
+   (Studio server/client Ollama skew and Mini Ollama 0.33.0 are noted, not changed).

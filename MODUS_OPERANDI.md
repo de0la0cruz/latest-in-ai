@@ -22,7 +22,7 @@ step-by-step procedures live in [`SOP.md`](SOP.md).
 | xAI — **Grok**, Grok Build, API | Yes | Grok Build `2.0.5` unified stays a HOLD unless Edgar lifts it in writing. |
 | Mistral — models, **Vibe** CLI | Yes | |
 | **Cursor** — editor, `cursor-agent` CLI | Yes | |
-| Anthropic — Claude / Claude Code | **Omitted for now** | Edgar (Nov 24 and Dec 3, 2026): keep Claude out of hunts. It may return later as an **ancillary helper**; until Edgar says so, Claude findings are dropped from every delivery. |
+| Anthropic — Claude / Claude Code | **Reinstated Dec 3, 2026 as a minimal-use ancillary tool only** — still **omitted from frontier hunts** | Edgar (Dec 3, 2026): Claude is back on, free plan, minimal use, for extraneous tasks only, via the Claude Code CLI backend working with Ollama on Studio, Mini, Air and the box, plus the web app on Studio. It is **not** a hunt source and not a lane: Claude/Anthropic findings stay dropped from every look card until Edgar says otherwise in writing. Detail: [`SOP.md`](SOP.md) §E. |
 | Apple ML host leverage, local stack (Ollama, MLX, llama.cpp, DuckDB, Polars …) | Watch | Candidates only, never auto-applied. |
 
 Source of record = first-party release notes, changelogs, GitHub releases, and APIs (see

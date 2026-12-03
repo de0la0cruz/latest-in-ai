@@ -1,8 +1,9 @@
 # Sources — Latest in AI (`GbotL1`)
 
 Primary sources first. Expert secondaries are pointers only. Consumer recaps are never cited.
-Anthropic / Claude sources are **omitted for now** (Owner, Nov 24 and Dec 3, 2026); they may return
-later as an ancillary helper.
+Anthropic / Claude sources stay **omitted from hunts** (Owner, Nov 24 and Dec 3, 2026). On Dec 3, 2026 Edgar
+reinstated Claude / Claude Code as a **minimal-use ancillary tool** (see `SOP.md` §E); that is a tool role,
+not a source: no Anthropic feeds are added to §A–§E unless Edgar says so in writing.
 
 ## A. OpenAI / ChatGPT / Codex (daily)
 - https://openai.com/news/ · https://openai.com/index/
@@ -68,3 +69,8 @@ simonwillison.net · interconnects.ai · arxiv.org · huggingface.co/papers
 | Truth Social | disabled |
 
 Account emails and sign-in details are kept only in the local `private/` folder (never committed).
+
+## I. Ancillary tool references (not hunt sources)
+Reference only, for operating the tool in `SOP.md` §E; never cited in look cards.
+- Claude Code docs: https://docs.claude.com/en/docs/claude-code/overview
+- Ollama Anthropic-compatible API: https://docs.ollama.com/api/anthropic-compatibility
