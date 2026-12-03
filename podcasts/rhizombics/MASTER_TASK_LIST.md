@@ -1,6 +1,6 @@
 # Rhizombics Podcast Rollout: Master Task List
 
-Updated Thu Dec 3, 2026, 3:41 PM (America/Detroit). Authorized by owner messages t157u and t158u.
+Updated Thu Dec 3, 2026, 4:05 PM (America/Detroit). Fleet-level list: [`../../MASTER_TASK_LIST.md`](../../MASTER_TASK_LIST.md). Authorized by owner messages t157u and t158u.
 
 Goal: publish all 100 episodes of **AntiGod NotGod Rhizombics** to YouTube Podcasts, Spotify Podcasts, and Apple Podcasts.
 
@@ -27,6 +27,6 @@ Goal: publish all 100 episodes of **AntiGod NotGod Rhizombics** to YouTube Podca
 
 ## E. Docs and sync
 - [x] Commit `podcasts/rhizombics/*.md` to `latest-in-ai` (this pass).
-- [ ] Update Latest in AI app (`GbotAR0/apps/latest-in-ai`), then sync all hosts.
-- [ ] Favorite/subscribe the podcast channels on the owner accounts (needs a signed-in browser).
+- [x] Update Latest in AI app (`GbotAR0/apps/latest-in-ai`) and mirror the repo to Studio, box, Mini and Air (app v1.0.0, ledger `latest-in-ai-ledger-1`).
+- [x] Spotify show followed on the owner account; YouTube playlist is owned by `@Daidalos_Zeus`. Apple follow after Publish.
 - [ ] Add the rollout to the master-task-list app (`GbotAR0/apps/master-task-list`).

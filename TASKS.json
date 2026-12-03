@@ -47,6 +47,213 @@
       "id": "rhizombics-100",
       "title": "AntiGod NotGod Rhizombics 100-episode podcast rollout (YouTube, Spotify, Apple)",
       "status": "in_progress"
+    },
+    {
+      "id": "social-rollout",
+      "title": "Post-podcast social rollout to all lanes with posted/not-posted manifest",
+      "status": "queued"
+    }
+  ],
+  "version": "1.0.0",
+  "updated": "2026-12-03T16:05:00-05:00",
+  "ledger": {
+    "chain_id": "latest-in-ai-ledger-1",
+    "path": "ledger/cosmos_chain.jsonl",
+    "verify": "python3 ledger/chain_cli.py verify"
+  },
+  "docs": [
+    "MODUS_OPERANDI.md",
+    "SOP.md",
+    "SOURCES.md",
+    "CONTEXT_DUMP.md",
+    "MASTER_TASK_LIST.md",
+    "podcasts/rhizombics/MASTER_TASK_LIST.md"
+  ],
+  "scope": {
+    "in": [
+      "OpenAI/Codex",
+      "xAI/Grok",
+      "Mistral/Vibe",
+      "Cursor"
+    ],
+    "omitted": [
+      "Anthropic/Claude (may return later as ancillary helper)"
+    ]
+  },
+  "master_tasks": [
+    {
+      "id": "RZ-01",
+      "title": "Spotify show created; 100–076 live (25/100); RSS active",
+      "status": "done",
+      "group": "rhizombics-100"
+    },
+    {
+      "id": "RZ-02",
+      "title": "Spotify 075–001 (34 staged on box: 055–047, 025–001)",
+      "status": "in_progress",
+      "group": "rhizombics-100"
+    },
+    {
+      "id": "RZ-03",
+      "title": "Pull 41 missing MP4s (075–056, 046–026) from the Mini",
+      "status": "queued",
+      "group": "rhizombics-100"
+    },
+    {
+      "id": "RZ-04",
+      "title": "Decide narration for 075–001: original vs. revoice (Ava)",
+      "status": "waiting_owner",
+      "group": "rhizombics-100"
+    },
+    {
+      "id": "RZ-05",
+      "title": "YouTube Podcast playlist on `@Daidalos_Zeus`; 100, 099 public",
+      "status": "done",
+      "group": "rhizombics-100"
+    },
+    {
+      "id": "RZ-06",
+      "title": "YouTube 098–001 via daily 4:00 PM ET routine (self-removes at 100/100)",
+      "status": "routine",
+      "group": "rhizombics-100"
+    },
+    {
+      "id": "RZ-07",
+      "title": "Apple Podcasts Connect draft created; Content Rights saved",
+      "status": "done",
+      "group": "rhizombics-100"
+    },
+    {
+      "id": "RZ-08",
+      "title": "Decide Apple-only shuffled RSS (random order, 100 first) vs. Spotify RSS as-is",
+      "status": "waiting_owner",
+      "group": "rhizombics-100"
+    },
+    {
+      "id": "RZ-09",
+      "title": "Click Publish on Apple once processing finishes; confirm all 100 present",
+      "status": "blocked (Apple processing)",
+      "group": "rhizombics-100"
+    },
+    {
+      "id": "RZ-10",
+      "title": "Follow/favorite the show: Spotify followed; YouTube owned; Apple after Publish",
+      "status": "in_progress",
+      "group": "rhizombics-100"
+    },
+    {
+      "id": "RZ-11",
+      "title": "Docs folder `podcasts/rhizombics/` committed (`50b1fc0`)",
+      "status": "done",
+      "group": "rhizombics-100"
+    },
+    {
+      "id": "SO-01",
+      "title": "Lift the social-posting hold (approved by Edgar Dec 3)",
+      "status": "queued",
+      "group": "social-rollout"
+    },
+    {
+      "id": "SO-02",
+      "title": "IG `@edgar.dela.cruz`: sign-in / device approval (Edgar, 1:1 chat)",
+      "status": "waiting_owner",
+      "group": "social-rollout"
+    },
+    {
+      "id": "SO-03",
+      "title": "Threads `@pure_atheologist`: post the held Bieber video",
+      "status": "queued",
+      "group": "social-rollout"
+    },
+    {
+      "id": "SO-04",
+      "title": "Rhizome 075–001 on X, Facebook, IG ×2, Bluesky, YouTube, Threads",
+      "status": "queued",
+      "group": "social-rollout"
+    },
+    {
+      "id": "SO-05",
+      "title": "Reconnect Buffer IG `@pure_atheologist` (Chrome fallback meanwhile)",
+      "status": "waiting_owner",
+      "group": "social-rollout"
+    },
+    {
+      "id": "SO-06",
+      "title": "New series: track every episode/post in the manifest below",
+      "status": "queued",
+      "group": "social-rollout"
+    },
+    {
+      "id": "SO-07",
+      "title": "Keep the posted / not-posted manifest current after every post",
+      "status": "routine",
+      "group": "social-rollout"
+    },
+    {
+      "id": "FA-01",
+      "title": "Wednesday 4:52 AM ET full look (OpenAI/Codex, xAI/Grok, Mistral/Vibe, Cursor)",
+      "status": "routine",
+      "group": "frontier-hunt"
+    },
+    {
+      "id": "FA-02",
+      "title": "Tuesday 4:00 PM ET app search + offline app rebuild",
+      "status": "routine",
+      "group": "frontier-hunt"
+    },
+    {
+      "id": "FA-03",
+      "title": "Keep Claude/Anthropic omitted (may return as ancillary helper)",
+      "status": "done (standing rule)",
+      "group": "frontier-hunt"
+    },
+    {
+      "id": "FA-04",
+      "title": "Nov 25 Studio + Mini APPLY gap items: per-host receipts via GbotAR0 / REGEX",
+      "status": "waiting (hosts)",
+      "group": "frontier-hunt"
+    },
+    {
+      "id": "AP-01",
+      "title": "MODUS_OPERANDI, SOP, SOURCES, CONTEXT_DUMP, MASTER_TASK_LIST",
+      "status": "done",
+      "group": "app-ledger"
+    },
+    {
+      "id": "AP-02",
+      "title": "Cosmos hash-chain ledger `latest-in-ai-ledger-1` + `chain_cli.py verify` = VALID",
+      "status": "done",
+      "group": "app-ledger"
+    },
+    {
+      "id": "AP-03",
+      "title": "`app.py`, `PLAY.html`, `app.manifest.json`, `SHA256SUMS`",
+      "status": "done",
+      "group": "app-ledger"
+    },
+    {
+      "id": "AP-04",
+      "title": "Push to `de0la0cruz/latest-in-ai` `main`",
+      "status": "done",
+      "group": "app-ledger"
+    },
+    {
+      "id": "AP-05",
+      "title": "Hub pointer `GbotAR0/apps/latest-in-ai/` updated",
+      "status": "done",
+      "group": "app-ledger"
+    },
+    {
+      "id": "AP-06",
+      "title": "Mirror to Studio, box, Mini, Air and verify",
+      "status": "done (see ledger `mirror_sync`)",
+      "group": "app-ledger"
+    },
+    {
+      "id": "AP-07",
+      "title": "Add rollout to `GbotAR0/apps/master-task-list`",
+      "status": "queued",
+      "group": "app-ledger"
     }
   ]
 }

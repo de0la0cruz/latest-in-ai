@@ -1,0 +1,54 @@
+{
+  "schema": "gbotar0.app.standalone/v1",
+  "app": "latest-in-ai",
+  "title": "Latest in AI",
+  "agent": "GbotL1",
+  "version": "1.0.0",
+  "updated": "2026-12-03T16:05:00-05:00",
+  "timezone": "America/Detroit",
+  "repo": "https://github.com/de0la0cruz/latest-in-ai",
+  "branch": "main",
+  "upstream": "GbotAR0",
+  "hub_pointer": "GbotAR0/apps/latest-in-ai/",
+  "entrypoints": {
+    "status": "python3 app.py status",
+    "verify": "python3 ledger/chain_cli.py verify",
+    "check": "python3 app.py check",
+    "scan": "python3 app.py scan",
+    "tasks": "python3 app.py tasks",
+    "serve": "python3 app.py serve 8797",
+    "play": "PLAY.html"
+  },
+  "docs": {
+    "modus_operandi": "MODUS_OPERANDI.md",
+    "sop": "SOP.md",
+    "sources": "SOURCES.md",
+    "context_dump": "CONTEXT_DUMP.md",
+    "master_task_list": "MASTER_TASK_LIST.md",
+    "tasks_json": "TASKS.json",
+    "podcast": "podcasts/rhizombics/"
+  },
+  "ledger": {
+    "chain_id": "latest-in-ai-ledger-1",
+    "schema": "latest-in-ai.ledger.block.v1",
+    "path": "ledger/cosmos_chain.jsonl",
+    "cli": "ledger/chain_cli.py",
+    "convention": "same block shape as agng2-ledger-1 (AGNG2 Maintainer): one dated sentence per block, SHA-256 over canonical JSON, prev_hash chain from genesis",
+    "note": "local append-only chain with Cosmos-SDK-shaped export; not a running validator, not broadcast"
+  },
+  "scope": {
+    "tracked": ["OpenAI/Codex", "xAI/Grok", "Mistral/Vibe", "Cursor"],
+    "omitted": ["Anthropic/Claude — omitted for now; may return as ancillary helper"]
+  },
+  "hosts": {
+    "box": {"path": "/workspace/bot-repos/latest-in-ai", "role": "canonical build + git writer"},
+    "mac_studio": {"machine": "46e57831", "path": "~/Desktop/bot-repos/latest-in-ai", "role": "canonical Mac"},
+    "mac_mini": {"machine": "ec55850d", "path": "~/Desktop/bot-repos/latest-in-ai", "role": "mirror (5 GB floor)"},
+    "macbook_air": {"machine": "9a4a92f7", "path": "~/Desktop/bot-repos/latest-in-ai", "role": "mirror (background shell)"}
+  },
+  "private_pack": "~/Desktop/Latest in AI · /home/box/Latest in AI (not in git)",
+  "privacy": "no emails, phones, credentials or secrets in public files; private/ is git-ignored",
+  "hard_rules": ["zero deletions", "no force-push", "no visibility change", "never codex update",
+                 "never touch AG_NG_GITHUB_TOKEN", "hunt is not an act", "never claim GREEN/LIVE unmeasured",
+                 "never post or send without Edgar's explicit ask"]
+}
