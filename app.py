@@ -28,6 +28,7 @@ DOCS = ["README.md", "MODUS_OPERANDI.md", "SOP.md", "SOURCES.md", "CONTEXT_DUMP.
         "CONTRIBUTING.md", "podcasts/rhizombics/MASTER_TASK_LIST.md",
         "podcasts/rhizombics/CHANNELS_AND_LINKS.md", "podcasts/rhizombics/EPISODES_100_001.md"]
 SKIP_DIRS = {".git", "private", "__pycache__"}
+SKIP_FILES = {"claude-backend.json", "execution-log.md"}
 SUMS = "SHA256SUMS"
 
 
@@ -42,7 +43,7 @@ def tracked_files():
         dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS)
         for f in sorted(files):
             rel = os.path.relpath(os.path.join(root, f), HERE)
-            if rel == SUMS or f.endswith(".pyc") or f == ".DS_Store":
+            if rel == SUMS or f.endswith(".pyc") or f == ".DS_Store" or f in SKIP_FILES or rel in SKIP_FILES:
                 continue
             out.append(rel)
     return sorted(out)

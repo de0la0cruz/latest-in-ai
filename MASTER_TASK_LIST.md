@@ -43,10 +43,11 @@ Per-episode URLs live in the private workspace status file and `podcasts/rhizomb
 ## D. Frontier AI hunts (`frontier-hunt`)
 | ID | Task | Status |
 |---|---|---|
-| FA-01 | Wednesday 4:52 AM ET full look (OpenAI/Codex, xAI/Grok, Mistral/Vibe, Cursor) | routine |
+| FA-01 | Wednesday 4:52 AM ET full look (OpenAI/Codex, xAI/Grok, Mistral/Vibe, Cursor) then auto-digest: append verified findings to the ledger, scan, SHA256SUMS, local commit, hand push to GbotAR0, write apply brief via `./run.exe upgrade-diff` | routine |
 | FA-02 | Tuesday 4:00 PM ET app search + offline app rebuild | routine |
-| FA-03 | Keep Claude/Anthropic omitted (may return as ancillary helper) | done (standing rule) |
+| FA-03 | Keep Claude/Anthropic omitted from hunts (minimal-use ancillary tool only) | done (standing rule) |
 | FA-04 | Nov 25 Studio + Mini APPLY gap items: per-host receipts via GbotAR0 / REGEX | waiting (hosts) |
+| FA-05 | `./run.exe upgrade-diff` + `ledger-append-findings` wiring; box Ollama 32k context (Edgar t167u) | done (2026-12-04, box measured; brief is proposal-only) |
 
 ## E. App, ledger & mirrors (`app-ledger`)
 | ID | Task | Status |

@@ -4,9 +4,18 @@
 # lists its play commands, and runs one through local Ollama (classify/plan-only; it never edits files
 # except appending to ./execution-log.md). Never reads .env / .credentials / tokens.
 #   ./run.exe --list [--json]    ./run.exe --help    ./run.exe <play-command> [args...]    ./run.exe --dry-run <play-command>
+#   ./run.exe upgrade-diff [--append-ledger] [--dry-run] [--findings PATH]
+#   ./run.exe ledger-append-findings --sentence "..." [--files a b]
 # Env: OLLAMA_HOST (default http://127.0.0.1:11434)  OLLAMA_MODEL (override)  OLLAMA_TIMEOUT (secs, default 900)
 APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; export APP_DIR
 command -v python3 >/dev/null 2>&1 || { echo "run.exe: python3 is required" >&2; exit 127; }
+# Built-in helpers (Wednesday auto-digest). Dispatch before the generic play runner.
+if [ "${1:-}" = "upgrade-diff" ] || { [ "${1:-}" = "--dry-run" ] && [ "${2:-}" = "upgrade-diff" ]; }; then
+  exec python3 "$APP_DIR/scripts/upgrade_diff.py" "$@"
+fi
+if [ "${1:-}" = "ledger-append-findings" ]; then
+  exec python3 "$APP_DIR/scripts/ledger_append_findings.py" "$@"
+fi
 exec python3 - "$@" <<'PYEOF'
 import os, sys, re, json, time, datetime, urllib.request
 APP = os.environ["APP_DIR"]; NAME = os.path.basename(APP)
@@ -26,6 +35,8 @@ BUILTIN = {
  "next": "Pick and plan the single next task/play for this app and state the exact steps and gates.",
  "verify": "Produce the read-back verification checklist for this app's success evidence.",
  "discern": "Discernment hook: judge whether the given prompt/response should update this app, its docs and its work tree (classify-only).",
+ "upgrade-diff": "Turn newest verified findings into a proposal-only per-host model/CLI/tool upgrade brief via local Ollama.",
+ "ledger-append-findings": "Append one dated findings sentence to latest-in-ai-ledger-1 and re-verify VALID.",
 }
 def commands():
     c = {k: (v, "built-in") for k, v in BUILTIN.items()}
@@ -54,7 +65,7 @@ def commands():
             if m: c.setdefault(slug(m.group(1)), (m.group(1)[:110], f))
     return dict(list(c.items())[:250])
 def usage():
-    print("run.exe — Ollama play runner for app: %s\n  %s\n\nUsage:\n  ./run.exe --list [--json]            list this app's play commands\n  ./run.exe --help                     this help\n  ./run.exe <play-command> [args...]   run via Ollama (%s/api/generate), logs to ./execution-log.md\n  ./run.exe --dry-run <play-command>   show model + prompt size, no call, no log\nEnv: OLLAMA_HOST, OLLAMA_MODEL, OLLAMA_TIMEOUT" % (NAME, APP, HOST))
+    print("run.exe — Ollama play runner for app: %s\n  %s\n\nUsage:\n  ./run.exe --list [--json]            list this app's play commands\n  ./run.exe --help                     this help\n  ./run.exe <play-command> [args...]   run via Ollama (%s/api/generate), logs to ./execution-log.md\n  ./run.exe --dry-run <play-command>   show model + prompt size, no call, no log\n  ./run.exe upgrade-diff [--append-ledger] [--dry-run] [--findings PATH]\n                                      proposal-only per-host upgrade brief via local Ollama\n  ./run.exe ledger-append-findings --sentence \"...\" [--files a b]\n                                      append one findings sentence to latest-in-ai-ledger-1 and re-verify VALID\nEnv: OLLAMA_HOST, OLLAMA_MODEL, OLLAMA_TIMEOUT" % (NAME, APP, HOST))
 def get_model():
     if os.environ.get("OLLAMA_MODEL"): return os.environ["OLLAMA_MODEL"]
     try:

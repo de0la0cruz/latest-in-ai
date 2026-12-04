@@ -13,6 +13,9 @@ Open `PLAY.html` in a browser. It works offline and walks you through each step 
 4. **Search** — Answer follow-up questions from the collected sources only.
 5. **Ship** — Prepare the digest; publish only after the owner approves.
 
+## Wednesday auto-digest
+After the Wednesday hunt: append verified findings (`./run.exe ledger-append-findings`), `python3 app.py scan`, refresh `SHA256SUMS`, commit locally, hand the SHA to GbotAR0 (do not push from the box), and write a proposal-only per-host brief with `./run.exe upgrade-diff --append-ledger`.
+
 ## Guardrails
 - Write-forward: every run appends; nothing is overwritten or deleted.
 - Any external act (posting, sending, publishing) needs explicit owner approval.

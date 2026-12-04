@@ -14,6 +14,12 @@ step-by-step procedures live in [`SOP.md`](SOP.md).
    **AntiGod NotGod Rhizombics** 100-episode podcast and the post-podcast social rollout.
 3. **Record** every real action as one dated sentence on the append-only Cosmos-style
    hash-chain ledger (`ledger/cosmos_chain.jsonl`) and keep the app mirrored on all 4 hosts.
+4. **Wednesday auto-digest** (after the 4:52 AM ET hunt): append verified findings to the
+   ledger and re-verify `VALID`, run `app.py scan`, refresh `SHA256SUMS`, commit locally on
+   `main`, hand the SHA to `GbotAR0` for push (the box does not push), and write a
+   proposal-only per-host upgrade brief with `./run.exe upgrade-diff` into
+   `GbotAR0/apps/latest-in-ai/briefs/<YYYY-MM-DD>-frontier-apply-brief.md`. The brief is
+   not an apply and never claims GREEN or LIVE.
 
 ## 2. Frontier AI tracking scope
 | Lab / product | In scope | Notes |
@@ -77,6 +83,8 @@ Hub pointer: `GbotAR0/apps/latest-in-ai/` (same path on every host). The full pr
 canonical block body, chained by `prev_hash` from a genesis block. `verify` must return `VALID`
 before and after every append. It is a local append-only chain with a Cosmos-SDK-shaped export;
 it is not a running validator and is not broadcast anywhere.
+`./run.exe ledger-append-findings --sentence "…"` is the helper for appending a Wednesday
+findings block and re-verifying `VALID`.
 
 ## 8. Reporting style
 Times in America/Detroit (ET). Lead with what changed, what is live (measured), what is pending,

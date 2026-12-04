@@ -34,3 +34,52 @@
 > 8. **Logging and file forwarding**:
 >    - Append the steps and outcomes to the app's logs and file the evidence for future reference.
 >    - The logs and evidence should be written forward only, without deletions or overwrites.
+
+
+### 2026-12-04T14:23:31-05:00 — run.exe upgrade-diff
+- app: latest-in-ai | model: qwen2.5:1.5b-instruct | host: http://127.0.0.1:11434 | status: OK | secs: 158.0
+
+> Wrote /workspace/GbotAR0/apps/latest-in-ai/briefs/2026-12-04-frontier-apply-brief.md (918 chars, status=OK, model=qwen2.5:1.5b-instruct, 158.0s).
+> Sources: CONTEXT_DUMP.md, SOP.md, SOURCES.md, /home/box/Latest in AI/state/LOOK_CARD.md, /home/box/Latest in AI/state/LAST_DAILY.md, /home/box/Latest in AI/briefs/2026-12-02-hunt.md, /home/box/Latest in AI/briefs/2026-11-24-apply-update.md, ledger/cosmos_chain.jsonl
+> 
+> # Frontier apply brief (2026-12-04)
+> 
+> ## Proposal Only
+> 
+> ### Box
+> 
+> - **Models**: None
+> - **CLIs**: `bin/hunt-micro`, `bin/hunt-daily`, `bin/hunt-weekly`, `bin/hunt-search`, `bin/ship`
+> - **Tools**: None
+> - **Measurables**: None
+> - **Proposed**: None
+> - **On Hold**: None
+> 
+> ### Studio
+> 
+> - **Models**: None
+> - **CLIs**: `bin/hunt-micro`, `bin/hunt-daily`, `bin/hunt-weekly`, `bin/hunt-search`, `bin/ship`
+> - **Tools**: None
+> - **Measurables**: None
+> - **Proposed**: None
+> - **On Hold**: None
+> 
+> ### Mini
+> 
+> - **Models**: None
+> - **CLIs**: `bin/hunt-micro`, `bin/hunt-daily`, `bin/hunt-weekly`, `bin/hunt-search`, `bin/ship`
+> - **Tools**: None
+> - **Measurables**: None
+> - **Proposed**: None
+> - **On Hold**: None
+> 
+> ### Air
+> 
+> - **Models**: None
+> - **CLIs**: `bin/hunt-micro`, `bin/hunt-daily`, `bin/hunt-weekly`, `bin/hunt-search`, `bin/ship`
+> - **Tools**: None
+> - **Measurables**: None
+> - **Proposed**: None
+> - **On Hold**: None
+> 
+> ### Hunt is not an act.

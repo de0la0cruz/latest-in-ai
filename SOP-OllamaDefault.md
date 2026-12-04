@@ -7,3 +7,4 @@ Every call to this bot's language model goes through a **local Ollama daemon** b
 - Generation ping: `curl -s http://127.0.0.1:11434/api/generate -d '{"model":"<installed-model>","prompt":"ping","stream":false}'`
 - Pick the largest installed model the host's RAM can hold; small hosts use 0.5B–7B models.
 - Cloud models are a fallback only, used when the local daemon is down and the owner allows it.
+- Box (2026-12-04, measured): start with `~/.local/bin/ollama-ensure`; persistent env `~/.config/ollama/env` sets `OLLAMA_CONTEXT_LENGTH=32768`.

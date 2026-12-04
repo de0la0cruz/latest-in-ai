@@ -9,7 +9,7 @@ Every real action ends with a ledger append (§D.3) and `verify` = `VALID`.
 **Cadence**
 | Routine | When | Mode |
 |---|---|---|
-| Frontier AI Wednesday look | Wed 4:52 AM ET | full scan (`bin/hunt daily`, ~72h window) |
+| Frontier AI Wednesday look | Wed 4:52 AM ET | full scan (`bin/hunt daily`, ~72h window) then the auto-digest below |
 | Latest in AI app Tuesday search | Tue 4:00 PM ET | app search; edits the Latest in AI Page; rebuilds offline app + zip on the box |
 | Weekly deep synthesis | Monday | `bin/hunt weekly` (7-day synthesis) |
 | Morning micro-scan | parked | re-enable only if Edgar asks |
@@ -23,6 +23,15 @@ Every real action ends with a ledger append (§D.3) and `verify` = `VALID`.
 6. If Edgar approves an apply: build the per-host packet (versions, install commands, fallback pins,
    "never `codex update`") and route it to `GbotAR0`; require a separate receipt per host.
 7. If fetches fail: use the manual search checklist, then Chrome on the box.
+
+**Wednesday auto-digest** (after the hunt, starting 2026-12-04; Edgar "Yes apply" / t167u). Hunt ≠ act.
+1. Keep only verified, first-party findings from steps 1–5; honor HOLDs; do not invent GREEN or LIVE.
+2. Append one dated findings sentence to `latest-in-ai-ledger-1` with `./run.exe ledger-append-findings --sentence "…"` (or `python3 ledger/chain_cli.py append …`) and confirm `verify` = `VALID`.
+3. `python3 app.py scan` must be `CLEAN`.
+4. Regenerate `SHA256SUMS` (`python3 app.py sums`) and run `python3 app.py check`.
+5. Local commit on `main`. The box has no `gh` auth — do not push from the box.
+6. Hand the commit SHA to `GbotAR0` for the GitHub push and 4-host mirror.
+7. Write a proposal-only per-host model/CLI/tool upgrade brief with `./run.exe upgrade-diff --append-ledger`. It calls local Ollama and writes `GbotAR0/apps/latest-in-ai/briefs/<YYYY-MM-DD>-frontier-apply-brief.md` (America/Detroit date). The brief is not an apply; any act still needs Edgar's OK and a separate receipt per host. Never run `codex update`.
 
 ---
 ## B. Rhizombics 100-episode podcast publishing
@@ -104,6 +113,7 @@ claude --model <installed-ollama-model> -p "<task>"
   Air `/v1/messages` check is **pending a re-test**, not confirmed.
 - Claude Code sends a ~17k-token prompt: run the Ollama daemon with a context of at least 32k
   (`OLLAMA_CONTEXT_LENGTH=32768`) or the call fails with a 400 "exceeds the available context size" (seen on the box with the 4096 default).
+  **Box, 2026-12-04 (measured):** the box has no systemd; the daemon is started by `~/.local/bin/ollama-ensure` (wrapper `ollama-serve`) with persistent env `~/.config/ollama/env` (`OLLAMA_CONTEXT_LENGTH=32768`, `OLLAMA_HOST=127.0.0.1:11434`), hooked from `~/.profile` and `~/.config/autostart/ollama-serve.desktop`. After restart, `qwen2.5:1.5b-instruct` loaded with CONTEXT / `context_length` **32768**. Other hosts are unchanged until measured and applied separately.
 - Claude Code may print `unrecognized_model` for local model names; that is a warning, set
   `CLAUDE_CODE_MAX_CONTEXT_TOKENS` to the model's real window if needed.
 - Prefer a tool-capable local model (e.g. `qwen3-coder`, `qwen2.5-coder`) for agentic use.
