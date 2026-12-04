@@ -58,3 +58,6 @@ Per-episode URLs live in the private workspace status file and `podcasts/rhizomb
 | AP-05 | Hub pointer `GbotAR0/apps/latest-in-ai/` updated | done |
 | AP-06 | Mirror to Studio, box, Mini, Air and verify | done (see ledger `mirror_sync`) |
 | AP-07 | Add rollout to `GbotAR0/apps/master-task-list` | queued |
+
+### Standing Voice Policy (`LIA-VOICE-ELEVENLABS`, Locked 2026-12-03)
+- All video and podcast voice narration uses **ElevenLabs AI (Creator subscription)** via Chrome on the box (female or male voices in French or English as specified); podcast execution is tracked in `antigod-notgod-rhizombics-podcast`.

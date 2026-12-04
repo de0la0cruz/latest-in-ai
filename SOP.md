@@ -115,3 +115,9 @@ claude --model <installed-ollama-model> -p "<task>"
 4. Sign-in to a Claude account (free plan) is done by Edgar in his own 1:1 chat/device, never by an agent in a group room.
 5. Do not auto-update Claude Code or Ollama across hosts without a GbotAR0 apply packet and per-host receipt
    (Studio server/client Ollama skew and Mini Ollama 0.33.0 are noted, not changed).
+
+## Standing Voice Rule — ElevenLabs Creator (Locked 2026-12-03)
+- **Standard voice engine (all videos & podcasts moving forward):** Use **ElevenLabs AI** (owner's **Creator** subscription) via Chrome on the box.
+- **Voice selection:** Use female or male ElevenLabs voices in **French or English** as specified per project/episode.
+- **Auth boundary:** Any ElevenLabs Chrome sign-in happens only in a 1:1 owner chat, never in a group room; zero credentials or emails stored in public repos.
+- **App separation:** Podcast execution lives in standalone repo `antigod-notgod-rhizombics-podcast`; `latest-in-ai` stays focused on frontier AI research and model/app updates.
