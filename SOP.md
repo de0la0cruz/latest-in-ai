@@ -158,3 +158,16 @@ entitlement. No generation, credit use, upgrade, API call or voice cloning occur
 in the reported sign-in. Existing approved cuts, Chrome ownership and all production
 guards remain unchanged. Blank per-production specifications still require a fresh
 observation and actual generated audio; this evidence does not complete them.
+
+## Edge Control Room Schematic (Adopted 2026-12-03)
+- **Stack (kept):** Cloudflare Workers Free + SQLite Durable Objects + Agents SDK; public read-only status, writes behind `x-edgar-key`; dynamic `/app/{slug}` pages generated from the registry; project lives inside `Edgar's AI Applications/` on every host; deploy order tooling -> domain -> deploy -> secret -> heartbeats -> verify.
+- **Durable Object topology mirrors the rhizome:** `HostStatusAgent` per host (studio, mini, air, box); `AppRegistryAgent` main plus optional group facets (`group/01-core-hubs`, `group/gbotar0-apps`, `group/chaucer-apps`, `group/02-independent-bot-apps`, `group/03-extraneous`) so group pages subscribe to their slice only.
+- **Registry is the single source of truth:** `build-registry.py` walks the real Studio folders and emits `src/registry.json`; the Worker treats it as authoritative on deploy and on `/api/registry`. AGNG2 entries are name + pointer-only flag; never paths, content, or secrets.
+- **Topology view:** `/topology` (or `/rhizome`) renders hosts -> groups -> apps from the existing WebSocket stream; projection only, no new storage.
+- **Heartbeats:** every 5 minutes; each host keeps `state/LAST_EDGE.json` (last successful heartbeat) to resume after sleep or network drop without double-claiming jobs; launchd plist on Macs, equivalent systemd unit on the box.
+- **Naming hygiene:** lock the public domain to the one actually purchased (prefer `edgaraiapps.com`); keep a single project folder, no second parallel tree.
+- **Access (next step, not blocking):** Cloudflare Access (free Zero Trust) in front of `/` and `/topology`; `/api/registry` and `/health` may stay public.
+- **UI:** inline HTML + WebSocket in `src/index.ts` for v1; move the static shell to Cloudflare Pages later only if needed, without touching the Durable Object layer.
+- **Not for our hosts:** nothing removed from the schematic; Mini keeps its 5 GB free-disk floor and Air stays background-shell-only for heartbeats.
+- **Status law:** never claim GREEN or LIVE until the domain purchase is confirmed and all four host heartbeats verify.
+- **Latest in AI role:** track Cloudflare Agents SDK / Durable Objects / Workers Free changes from primary sources and feed apply briefs to GbotAR0.

@@ -83,3 +83,6 @@ Mini adoption here is **guidance/config only**, not verified engine enforcement 
 four-host deployment. See `docs/narration-policy.v1.json` at this tree root. Main agent
 retains browser/publication ownership. No publication ledger, receipt, account-status,
 current pointer, running service, active media or queue is changed by this amendment.
+
+### P0 - Edge Control Room schematic (`LIA-EDGE-CONTROL-ROOM`, 2026-12-03)
+- Adopted schematic (see SOP.md). Next command after the comprehensive rhizome `.md` list of all apps: track Cloudflare Agents SDK / Durable Objects updates and hand GbotAR0 apply briefs for DO group facets, `/topology`, registry generation, `LAST_EDGE.json` heartbeats, domain lock, and Cloudflare Access.
